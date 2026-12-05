@@ -6,7 +6,7 @@ import { db } from "@/shared/db";
 import * as schema from "@/shared/db/schemas";
 import { faker } from "@faker-js/faker";
 
-export async function authenticate(role: UserRole = "user") {
+export async function authenticate(role: UserRole = "USER") {
   const agent = request.agent(app)
 
   const user = {
