@@ -44,19 +44,19 @@ export const errorHandler = (
 
     // 23505: unique violation
     if (pgError.code === "23505") {
-      const message = pgError.detail ?? "Record already exist";
+      const message = "Record already exist";
       throw new ConflictError(message);
     }
 
     // 23503: foreign key violation
     if (pgError.code === "23503") {
-      const message = pgError.detail ?? "Referenced record does not exist";
+      const message = "Referenced record does not exist";
       throw new NotFoundError(message);
     }
 
     // 23502: not null violation
     if (pgError.code === "23502") {
-      const message = pgError.detail ?? "Required field is missing";
+      const message = "Required field is missing";
       throw new BadRequestError(message);    
     }
   }
