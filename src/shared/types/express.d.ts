@@ -1,5 +1,6 @@
 import "express";
 import type { roleEnum } from "../db/schemas";
+import type { Logger } from "pino";
 
 type UserRole = typeof roleEnum.enumValues[number];
 
@@ -24,6 +25,10 @@ declare global {
   namespace Express {
     interface Request {
       auth?: AuthSession;
+      id: string,
+      log: Logger,
     }
   }
 }
+
+export {};

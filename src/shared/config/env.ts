@@ -7,6 +7,14 @@ const envSchema = z.object({
     error: "PORT is required",
   }),
 
+  NODE_ENV: z.string({
+    error: "NODE_ENV is required",
+  }),
+
+  LOG_LEVEL: z.string({
+    error: "LOG_LEVEL is required",
+  }),
+
   DATABASE_URL: z.string({
     error: "DATABASE_URL is required",
   }),
