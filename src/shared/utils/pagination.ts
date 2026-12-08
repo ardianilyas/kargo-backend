@@ -1,4 +1,3 @@
-
 type PaginateOptions = {
   data: (offset: number, limit: number, where?: any) => any;
   count: (where?: any) => any;
@@ -6,6 +5,12 @@ type PaginateOptions = {
   perPage?: number;
   cursor?: string;
 };
+
+export type PaginationParams = {
+  page?: number;
+  perPage?: number;
+  cursor?: string;
+}
 
 export async function paginate(
   query: PaginateOptions,
