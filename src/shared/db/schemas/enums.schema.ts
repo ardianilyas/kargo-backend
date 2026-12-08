@@ -1,7 +1,7 @@
 import { pgEnum } from "drizzle-orm/pg-core";
 
 export const roleEnum = pgEnum("role", [
-    "USER", "STAFF", "ADMIN"
+    "user", "staff", "admin"
 ]);
 
 export const purchaseOrderStatusEnum = pgEnum("purchase_order_status", [

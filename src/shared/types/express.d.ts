@@ -2,7 +2,7 @@ import "express";
 import type { roleEnum } from "../db/schemas";
 import type { Logger } from "pino";
 
-type UserRole = typeof roleEnum.enumValues[number];
+export type UserRole = typeof roleEnum.enumValues[number];
 
 export interface SessionUser {
   id: string;
