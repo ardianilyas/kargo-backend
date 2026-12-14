@@ -2,7 +2,7 @@ import { Router } from "express";
 import { UnitService } from "./unit.service";
 import { UnitController } from "./unit.controller";
 import { authMiddleware } from "@/shared/middlewares/auth.middleware";
-import { requireRole } from "@/shared/middlewares/require-role";
+import { requireRole } from "@/shared/middlewares/require-role.middleware";
 
 const router = Router();
 
