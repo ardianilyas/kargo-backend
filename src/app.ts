@@ -1,7 +1,7 @@
 import { toNodeHandler } from "better-auth/node";
 import express from "express";
 import { auth } from "./shared/lib/auth";
-import { errorHandler } from "./shared/middlewares/error-handler";
+import { errorHandler } from "./shared/middlewares/error-handler.middleware";
 import apiRoute from "./shared/routes";
 import { httpLogger } from "./shared/utils/logger/http-logger";
 
