@@ -7,7 +7,7 @@ import { InternalServerError } from "@/shared/errors/internal-server-error";
 
 export async function createCategories(length: number = 1): Promise<Category[]> {
   const data: CreateCategoryDto[] = Array.from({ length }).map(() => ({
-    name: faker.lorem.word(),
+    name: faker.lorem.words(),
     description: faker.lorem.sentence(),
   }));
 

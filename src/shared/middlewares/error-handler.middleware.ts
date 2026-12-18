@@ -36,28 +36,34 @@ export const errorHandler = (
     });
   }
 
-   /**
+  /**
    * PostgreSQL/Drizzle Database Errors
    */
-  if (err instanceof Error && err.cause && typeof err.cause === "object" && "code" in err.cause) {
-    const pgError = err.cause as { code: string; detail?: string };
+  if (
+    err.cause &&
+    typeof err.cause === "object" &&
+    "code" in err.cause
+  ) {
+    const pgError = err.cause as { code: string };
 
-    // 23505: unique violation
-    if (pgError.code === "23505") {
-      const message = "Record already exist";
-      throw new ConflictError(message);
-    }
+    switch (pgError.code) {
+      case "23505":
+        return res.status(409).json({
+          success: false,
+          message: "Record already exists",
+        });
 
-    // 23503: foreign key violation
-    if (pgError.code === "23503") {
-      const message = "Referenced record does not exist";
-      throw new NotFoundError(message);
-    }
+      case "23503":
+        return res.status(404).json({
+          success: false,
+          message: "Referenced record does not exist",
+        });
 
-    // 23502: not null violation
-    if (pgError.code === "23502") {
-      const message = "Required field is missing";
-      throw new BadRequestError(message);    
+      case "23502":
+        return res.status(400).json({
+          success: false,
+          message: "Required field is missing",
+        });
     }
   }
 
