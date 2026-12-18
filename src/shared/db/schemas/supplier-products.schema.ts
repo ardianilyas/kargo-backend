@@ -34,6 +34,7 @@ export const supplierProducts = pgTable(
       scale: 2,
     }).notNull(),
 
+    isActive: boolean("is_active").default(true),
     isPrimary: boolean("is_primary").default(false).notNull(),
 
     createdAt: timestamp("created_at").defaultNow().notNull(),
