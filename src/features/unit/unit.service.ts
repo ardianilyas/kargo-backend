@@ -15,7 +15,7 @@ export class UnitService {
         perPage: params.perPage,
         page: params.page,
         cursor: params.cursor,
-        data: (limit, offset) => {
+        data: (offset, limit) => {
           return db
             .select()
             .from(units)
