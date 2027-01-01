@@ -37,6 +37,8 @@ describe("get-supplier-products test", () => {
   it("should return 200 and paginated supplier products data", async () => {
     const res = await ctx.staff.get(SUPPLIER_PRODUCT_TEST_ROUTE.GET_SUPPLIER_PRODUCTS(supplierId));
 
+    console.log(res.body.data);
+
     expect(res.status).toBe(200);
     expect(res.body.data).toBeDefined();
     expect(res.body.data.data).toBeDefined();

@@ -3,7 +3,6 @@ type PaginateOptions = {
   count: (where?: any) => any;
   page?: number;
   perPage?: number;
-  cursor?: string;
 };
 
 export type PaginationParams = {

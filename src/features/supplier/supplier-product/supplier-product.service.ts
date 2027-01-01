@@ -1,5 +1,5 @@
 import { db } from "@/shared/db";
-import { supplierProducts } from "@/shared/db/schemas";
+import { supplierProducts, suppliers } from "@/shared/db/schemas";
 import { NotFoundError } from "@/shared/errors/not-found";
 import { paginate, type PaginationParams } from "@/shared/utils/pagination";
 import { and, count, eq } from "drizzle-orm";
@@ -11,13 +11,18 @@ export class SupplierProductService {
   async getSupplierProducts(params: PaginationParams, supplierId: string) {
     const where = eq(supplierProducts.supplierId, supplierId);
 
-    return paginate(
+    const [supplier] = await db.select().from(suppliers).where(eq(suppliers.id, supplierId)).limit(1);
+
+    const result = await paginate(
       {
         perPage: params.perPage,
         page: params.page,
-        cursor: params.cursor,
         data(offset, limit, where) {
-          return db.select().from(supplierProducts).where(where).offset(offset).limit(limit);
+          return db.query.supplierProducts.findMany({
+            where,
+            offset,
+            limit,
+          });
         },
         count(where) {
           return db.select({ total: count() }).from(supplierProducts).where(where);
@@ -25,6 +30,14 @@ export class SupplierProductService {
       },
       where
     );
+
+    return {
+      data: {
+        supplier,
+        supplierProducts: result.data,
+      },
+      pagination: result.pagination,
+    };
   }
 
   async getSupplierProduct(supplierId: string, productId: string) {

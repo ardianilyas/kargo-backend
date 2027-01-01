@@ -6,16 +6,15 @@ import { validate } from "@/shared/utils/validate";
 import { changeSupplierProductStatusDto, createSupplierProductDto, getSupplierProductDetailDto, getSupplierProductsDto, updateSupplierProductDto } from "./supplier-product.dto";
 
 export class SupplierProductController {
-  constructor(private readonly supplierProductSservice: SupplierProductService) {}
+  constructor(private readonly supplierProductService: SupplierProductService) {}
 
   getSupplierProducts = asyncHandler(async (req: Request, res: Response) => {
     const { supplierId } = validate(getSupplierProductsDto, req.params);
 
-    const { perPage, page, cursor } = req.query;
-    const supplierProducts = await this.supplierProductSservice.getSupplierProducts({
+    const { perPage, page } = req.query;
+    const supplierProducts = await this.supplierProductService.getSupplierProducts({
       page: page ? Number(page) : undefined,
       perPage: perPage ? Number(perPage) : undefined,
-      cursor: cursor as string | undefined,
     }, supplierId);
 
     return sendSuccess(res, "Supplier products fetched", supplierProducts);
@@ -23,7 +22,7 @@ export class SupplierProductController {
 
   getSupplierProduct = asyncHandler(async (req: Request, res: Response) => {
     const { supplierId, productId } = validate(getSupplierProductDetailDto, req.params);
-    const supplierProduct = await this.supplierProductSservice.getSupplierProduct(supplierId, productId);
+    const supplierProduct = await this.supplierProductService.getSupplierProduct(supplierId, productId);
 
     return sendSuccess(res, "Supplier product fetched", supplierProduct);
   });
@@ -32,7 +31,7 @@ export class SupplierProductController {
     const { supplierId } = validate(getSupplierProductsDto, req.params);
     const data = validate(createSupplierProductDto, req.body);
 
-    const supplierProduct = await this.supplierProductSservice.createSupplierProduct(data, supplierId);
+    const supplierProduct = await this.supplierProductService.createSupplierProduct(data, supplierId);
 
     return sendSuccess(res, "Supplier product created", supplierProduct, 201);
   });
@@ -40,7 +39,7 @@ export class SupplierProductController {
   updatesupplierProduct = asyncHandler(async (req: Request, res: Response) => {
     const { supplierId, productId } = validate(getSupplierProductDetailDto, req.params);
     const data = validate(updateSupplierProductDto, req.body);
-    const supplierProduct = await this.supplierProductSservice.updateSupplierProduct(data, supplierId, productId);
+    const supplierProduct = await this.supplierProductService.updateSupplierProduct(data, supplierId, productId);
 
     return sendSuccess(res, "Supplier product updated", supplierProduct);
   });
@@ -48,7 +47,7 @@ export class SupplierProductController {
   changeSupplierProductStatus = asyncHandler(async (req: Request, res: Response) => {
     const { supplierId, productId } = validate(getSupplierProductDetailDto, req.params);
     const { isActive } = validate(changeSupplierProductStatusDto, req.body);
-    const supplierProduct = await this.supplierProductSservice.changeSupplierProductStatus(supplierId, productId, isActive);
+    const supplierProduct = await this.supplierProductService.changeSupplierProductStatus(supplierId, productId, isActive);
 
     return sendSuccess(res, "Supplier product status changed", supplierProduct);
   });
