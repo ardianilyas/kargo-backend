@@ -9,7 +9,6 @@ type PaginateOptions = {
 export type PaginationParams = {
   page?: number;
   perPage?: number;
-  cursor?: string;
 }
 
 export async function paginate(
@@ -21,13 +20,9 @@ export async function paginate(
     count: countQuery,
     page = 1,
     perPage = 10,
-    cursor,
   } = query;
 
-  const currentPage = cursor
-    ? Number(Buffer.from(cursor, "base64url").toString())
-    : Math.max(1, page);
-
+  const currentPage = Math.max(1, page);
   const offset = (currentPage - 1) * perPage;
 
   const [rows, totalResult] = await Promise.all([
@@ -38,9 +33,6 @@ export async function paginate(
   const total = Number(totalResult[0].total);
   const totalPages = Math.ceil(total / perPage);
 
-  const encodeCursor = (page: number) =>
-    Buffer.from(String(page)).toString("base64url");
-
   return {
     data: rows,
     pagination: {
@@ -49,10 +41,11 @@ export async function paginate(
       from: rows.length ? offset + 1 : null,
       to: rows.length ? offset + rows.length : null,
       currentPage,
-      nextCursor:
-        currentPage < totalPages ? encodeCursor(currentPage + 1) : null,
-      prevCursor:
-        currentPage > 1 ? encodeCursor(currentPage - 1) : null,
+      totalPages,
+      nextPage:
+        currentPage < totalPages ? currentPage + 1 : null,
+      prevPage:
+        currentPage > 1 ? currentPage - 1 : null,
     },
   };
 }

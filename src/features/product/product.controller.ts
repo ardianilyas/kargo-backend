@@ -9,13 +9,24 @@ export class ProductController {
   constructor(private readonly productService: ProductService) {}
 
   getProducts = asyncHandler(async (req: Request, res: Response) => {
-    const { perPage, page, cursor } = req.query;
+    const { perPage, page } = req.query;
     const products = await this.productService.getProducts({
       page: page ? Number(page) : undefined,
       perPage: perPage ? Number(perPage) : undefined,
-      cursor: cursor as string | undefined,
     });
     return sendSuccess(res, "Products fetched", products);
+  });
+
+  getCategories = asyncHandler(async (req: Request, res: Response) => {
+    const categories = await this.productService.getCategories();
+
+    return sendSuccess(res, "Categories fetched", categories);
+  });
+
+  getUnits = asyncHandler(async (req: Request, res: Response) => {
+    const units = await this.productService.getUnits();
+
+    return sendSuccess(res, "Units fetched", units);
   });
 
   getProduct = asyncHandler(async (req: Request, res: Response) => {

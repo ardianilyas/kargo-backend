@@ -9,12 +9,11 @@ export class CategoryController {
   constructor(private readonly categoryService: CategoryService) {}
 
   getCategories = asyncHandler(async (req: Request, res: Response) => {
-    const { page, perPage, cursor } = req.query;
+    const { page, perPage } = req.query;
     
     const categories = await this.categoryService.getCategories({
       page: page ? Number(page) : undefined,
       perPage: perPage ? Number(perPage) : undefined,
-      cursor: cursor as string | undefined,
     });
 
     return sendSuccess(res, "Categories fetched", categories);

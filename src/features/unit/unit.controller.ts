@@ -9,11 +9,10 @@ export class UnitController {
   constructor(private readonly unitService: UnitService) {}
 
   getUnits = asyncHandler(async (req: Request, res: Response) => {
-    const { perPage, page, cursor } = req.query;
+    const { perPage, page } = req.query;
     const units = await this.unitService.getUnits({
       page: page ? Number(page) : undefined,
       perPage: perPage ? Number(perPage) : undefined,
-      cursor: cursor as string | undefined,
     });
 
     return sendSuccess(res, "Units fetched", units);

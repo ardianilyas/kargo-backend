@@ -14,7 +14,6 @@ export class CategoryService {
       {
         page: params.page,
         perPage: params.perPage,
-        cursor: params.cursor,
         data: (offset, limit) => {
           return db.select().from(categories).orderBy(desc(categories.createdAt)).limit(limit).offset(offset);
         },

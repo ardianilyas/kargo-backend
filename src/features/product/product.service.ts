@@ -1,12 +1,14 @@
 import { db } from "@/shared/db";
-import { products } from "@/shared/db/schemas";
+import { categories, products, units } from "@/shared/db/schemas";
 import { NotFoundError } from "@/shared/errors/not-found";
 import { paginate, type PaginationParams } from "@/shared/utils/pagination";
-import { count, desc, eq } from "drizzle-orm";
+import { asc, count, desc, eq } from "drizzle-orm";
 import { PRODUCT_NOT_FOUND } from "./product.constant";
 import type { CreateProductDto, UpdateProductDto } from "./product.dto";
 import type { Product } from "./product.type";
 import { InternalServerError } from "@/shared/errors/internal-server-error";
+import type { Category } from "../category/category.type";
+import type { Unit } from "../unit/unit.type";
 
 export class ProductService {
   async getProducts(params: PaginationParams) {
@@ -16,18 +18,23 @@ export class ProductService {
       {
         perPage: params.perPage,
         page: params.page,
-        cursor: params.cursor,
-        
         data: (offset, limit, where) => {
           return db.select().from(products).where(where).orderBy(desc(products.createdAt)).limit(limit).offset(offset);
         },
-
         count: (where) => {
           return db.select({ total: count() }).from(products).where(where)
         }
       },
       where
     )
+  }
+
+  async getCategories(): Promise<Category[]> {
+    return db.select().from(categories).orderBy(asc(categories.name));
+  }
+
+  async getUnits(): Promise<Unit[]> {
+    return db.select().from(units).orderBy(asc(units.name));
   }
 
   async getProduct(id: string): Promise<Product> {

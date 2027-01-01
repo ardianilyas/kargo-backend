@@ -16,12 +16,11 @@ export class SupplierService {
       {
         perPage: params.perPage,
         page: params.page,
-        cursor: params.cursor,
         data: (offset, limit, where) => {
-          return db.select().from(suppliers).where(where).orderBy(desc(suppliers.isActive), asc(suppliers.id)).offset(offset).limit(limit);
+          return db.select().from(suppliers).where(where).orderBy(asc(suppliers.id)).limit(limit).offset(offset);
         },
         count: (where) => {
-          return db.select({ totat: count() }).from(suppliers).where(where);
+          return db.select({ total: count() }).from(suppliers).where(where);
         }
       },
       where,

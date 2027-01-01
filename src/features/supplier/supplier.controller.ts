@@ -9,12 +9,11 @@ export class SupplierController {
   constructor(private readonly supplierService: SupplierService) {}
 
   getSuppliers = asyncHandler(async (req: Request, res: Response) => {
-    const { perPage, page, cursor } = req.query;
+    const { perPage, page } = req.query;
 
     const suppliers = await this.supplierService.getSuppliers({
       page: page ? Number(page) : undefined,
       perPage: perPage ? Number(perPage) : undefined,
-      cursor: cursor as string | undefined,
     });
 
     return sendSuccess(res, "Suppliers fetched", suppliers);

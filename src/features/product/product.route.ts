@@ -12,6 +12,8 @@ const productController = new ProductController(productService);
 
 router.use(authMiddleware);
 router.get("/", readAccess, productController.getProducts);
+router.get("/get-categories", readAccess, productController.getCategories);
+router.get("/get-units", readAccess, productController.getUnits);
 router.get("/:id", readAccess, productController.getProduct);
 
 router.post("/", adminAccess, productController.createProduct);
